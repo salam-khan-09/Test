@@ -1448,13 +1448,13 @@ document.querySelectorAll('[data-count]').forEach(el => io2.observe(el));
 /* =====================================================================
    3D ভিউ
    - তালিকা: অ্যাডমিন প্যানেল → Firestore catalog/threed (লগ ইন ছাড়াই পড়া হয়)
-   - প্রতিটি ভিউ আলাদা পেজ: /3d/<ফোল্ডার>/ — ক্লিক করার আগে কিছু লোড হয় না,
+   - প্রতিটি ভিউ আলাদা পেজ: /3d-<নাম>.html — ক্লিক করার আগে কিছু লোড হয় না,
      তাই মূল অ্যাপে কোনো ল্যাগ হয় না
    ===================================================================== */
 const D3_DEFAULT = [{id:'human', slug:'human', name:'Human 3D', icon:'🧬', ac:'#22d3ee', desc:'মানুষের শরীর থেকে কোষ, নিউক্লিয়াস ও ক্রোমোজোম পেরিয়ে DNA পর্যন্ত 3D যাত্রা।'}];
 const D3_KEY = 'ah3dList', D3_CACHE = 'ah-3d-v1';
 const d3Slug = s => /^[a-z0-9][a-z0-9_-]{0,59}$/.test(String(s || ''));
-const d3Path = slug => '/3d/' + slug + '/';
+const d3Path = slug => '/3d-' + slug + '.html';
 let D3 = D3_DEFAULT;
 try{ const k = JSON.parse(localStorage.getItem(D3_KEY)); if(Array.isArray(k)) D3 = k; }catch(_){}
 
@@ -1504,7 +1504,7 @@ async function mark3D(slug, btn){
 async function save3D(slug, btn){
   const before = btn.textContent; btn.disabled = true; btn.textContent = 'সেভ হচ্ছে…';
   try{
-    await navigator.serviceWorker.register('/3d/sw.js', {scope:'/3d/'});
+    await navigator.serviceWorker.register('/3d-sw.js', {scope:'/3d-'});
     const url = new URL(d3Path(slug), location.origin).href;
     const res = await fetch(url, {cache:'reload'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
